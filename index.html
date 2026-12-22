@@ -1,8 +1,114 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NEBULA MUSIC</title>
-<style>body{margin:0;background:#090909;color:#eee;font:17px/1.65 system-ui,sans-serif}main{max-width:720px;margin:12vh auto;padding:0 24px}small{color:#aaa;letter-spacing:.18em}h1{font-size:clamp(40px,8vw,72px);line-height:1.05;letter-spacing:-.06em;margin:18px 0}p{color:#bcbcbc}a{color:#eee;text-underline-offset:4px}nav{border-top:1px solid #333;margin-top:36px;padding-top:18px}</style></head><body><main>
-<small>DESKTOP MUSIC PLAYER</small><h1>NEBULA MUSIC</h1>
-<p>NEBULA MUSIC is a desktop music player for Windows and macOS. It combines local audio playback, a visualizer, a compact desktop controller, and an optional YouTube account library.</p>
-<h2>YouTube connection</h2><p>When you choose Google sign-in, NEBULA MUSIC requests read-only access to your YouTube account to display your playlists and liked videos. Selected videos play through the official YouTube embedded player. Availability is subject to YouTube restrictions.</p>
-<p>NEBULA MUSIC is an independent application and is not affiliated with or endorsed by Google or YouTube.</p>
-<nav><a href="privacy.html">Privacy policy</a></nav></main></body></html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="NEBULA MUSIC, YouTube kitaplığını sinematik bir masaüstü oynatıcıda bir araya getirir.">
+<title>NEBULA MUSIC — YouTube masaüstü oynatıcısı</title>
+<style>
+:root{color-scheme:dark;--bg:#0b0a0f;--panel:#14131b;--line:#ffffff1c;--muted:#a9a5b5;--ink:#f7f3fc;--accent:#cbb8f5;--width:1180px;font-family:Inter,"Segoe UI",Arial,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);overflow-x:hidden}a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.wrap{width:min(var(--width),calc(100% - 48px));margin:auto}
+header{position:relative;z-index:5;border-bottom:1px solid var(--line);background:#0b0a0fcc}
+nav{height:70px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:750;letter-spacing:.14em;font-size:14px}.brand svg{width:37px;height:37px}.brand small{display:block;font-size:8px;letter-spacing:.4em;color:var(--muted);margin-top:3px}
+.navlinks{display:flex;gap:26px;align-items:center;font-size:13px;color:var(--muted)}.navlinks a:hover{color:white}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border-radius:12px;padding:13px 19px;font-size:14px;font-weight:700;background:#eee7fa;color:#171120;border:1px solid transparent;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-2px);background:white}.btn.ghost{background:#ffffff0b;color:var(--ink);border-color:var(--line)}
+.hero{position:relative;isolation:isolate;text-align:center;padding:76px 0 0;background:radial-gradient(ellipse at 50% 65%,#493461 0%,#21192f 32%,#100d18 58%,#0b0a0f 78%)}
+.hero:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.45;background-image:radial-gradient(1px 1px at 8% 20%,#eee,transparent),radial-gradient(1px 1px at 26% 35%,#cbb8f5,transparent),radial-gradient(1.5px 1.5px at 75% 14%,#eee,transparent),radial-gradient(1px 1px at 92% 41%,#eee,transparent);background-size:270px 190px}
+.eyebrow{font:600 11px Consolas,monospace;letter-spacing:.2em;color:var(--accent);text-transform:uppercase}
+h1{font-size:clamp(42px,7.2vw,104px);letter-spacing:-.065em;line-height:.98;margin:20px 0;font-weight:700}
+h1 em{display:block;font-family:Georgia,serif;font-weight:400;letter-spacing:-.055em;color:#d8c8f5}
+.lead{color:#c8c2d4;line-height:1.7;font-size:clamp(16px,1.7vw,21px);max-width:670px;margin:0 auto}
+.actions{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;margin:26px 0 12px}
+.note{font-size:12px;color:var(--muted);margin:12px 0 0}
+.preview{position:relative;margin:55px auto 0;max-width:1030px;border:1px solid #ffffff30;border-radius:20px 20px 0 0;padding:8px 8px 0;background:linear-gradient(150deg,#393047,#17121f 40%,#211c2a);box-shadow:0 -2px 30px #a078dc22,0 28px 100px #000a;text-align:left}
+.window{overflow:hidden;border-radius:13px 13px 0 0;background:#0c0c10;border:1px solid #ffffff16;border-bottom:0}
+.titlebar{height:29px;display:flex;align-items:center;gap:6px;padding:0 12px;background:#17151d;border-bottom:1px solid var(--line)}.titlebar i{width:7px;height:7px;border-radius:50%;background:#5c526a}.titlebar span{margin:auto;color:#91879f;font:9px Consolas,monospace;letter-spacing:.18em}
+.mock{display:grid;grid-template-columns:155px 1fr;min-height:340px}
+.mockside{background:#111116;border-right:1px solid var(--line);padding:17px 11px;color:#a9a4b4;font-size:11px}
+.mockbrand{color:#f3eafb;font-weight:700;letter-spacing:.1em;margin:0 4px 24px;display:flex;align-items:center;gap:7px}.mockbrand svg{width:27px;height:27px}
+.mockside div:not(.mockbrand){padding:8px;border-radius:7px;margin:3px 0}.mockside .sel{background:#292431;color:white}
+.mockmain{padding:18px 22px;min-width:0}
+.mockstage{position:relative;isolation:isolate;height:clamp(180px,25vw,300px);overflow:hidden;border:1px solid #ffffff20;border-radius:13px;background:radial-gradient(ellipse at center,#49365c,#181322 62%,#0e0d12)}
+.mockstage svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.mockstage .caption{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;font-size:clamp(20px,3.5vw,48px);font-weight:650;letter-spacing:-.05em;text-shadow:0 2px 20px #130b20}
+.mockstage .tag{position:absolute;top:12px;left:13px;font:8px Consolas,monospace;letter-spacing:.16em;color:#c9b9db}
+.mockplayer{display:flex;align-items:center;gap:10px;margin-top:12px;padding:9px;border:1px solid var(--line);border-radius:10px;background:#17151d}
+.cover{width:36px;height:36px;border-radius:7px;background:linear-gradient(130deg,#805ba9,#34224e 50%,#1c2747);flex:none}
+.mockplayer b,.mockplayer small{display:block}.mockplayer b{font-size:12px}.mockplayer small{font-size:9px;color:var(--muted);margin-top:3px}.mockplayer strong{margin-left:auto;color:var(--accent)}
+.preview-tabs{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin:18px auto 0;padding-bottom:25px}
+.preview-tabs button{border:1px solid var(--line);background:#15121c;color:var(--muted);padding:8px 13px;border-radius:18px;font-size:12px}.preview-tabs button.active{color:#fff;background:#382b49;border-color:#ac91d36b}
+section.content{padding:75px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(30px,4.5vw,58px);letter-spacing:-.055em;line-height:1.06;margin:11px 0 20px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}
+.card{padding:24px;background:linear-gradient(145deg,#1d1925,#121118);border:1px solid var(--line);border-radius:18px}
+.card .num{font:11px Consolas,monospace;color:var(--accent);letter-spacing:.15em}.card h3{font-size:21px;letter-spacing:-.035em;margin:17px 0 8px}.card p,.content p,.content li{color:var(--muted);line-height:1.7}
+.download{background:radial-gradient(ellipse at right,#292036,transparent 65%)}.download .wrap{max-width:850px;text-align:center}
+details{border-bottom:1px solid var(--line);padding:15px 0}summary{cursor:pointer;font-weight:600}details p{margin:10px 0}
+footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font-size:12px}footer .wrap{display:flex;justify-content:space-between;gap:12px}
+@media(max-width:720px){.wrap{width:calc(100% - 30px)}nav{height:60px}.navlinks{display:none}.hero{padding-top:48px}.preview{margin-top:34px}.mock{grid-template-columns:1fr;min-height:0}.mockside{display:none}.mockmain{padding:10px}.cards{grid-template-columns:1fr}section.content{padding:48px 0}.brand{font-size:11px}.btn{font-size:13px;padding:11px 14px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header><nav class="wrap">
+<a class="brand" href="#top" aria-label="NEBULA MUSIC ana sayfa"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="11" fill="#21192f" stroke="#aa92d4"/><path d="M11 28V12h4l10 12V12h4v16h-4L15 16v12z" fill="#e0d1ff"/><ellipse cx="20" cy="21" rx="16" ry="5" transform="rotate(-27 20 21)" fill="none" stroke="#aa92d4"/></svg><span>NEBULA<small>MUSIC</small></span></a>
+<div class="navlinks"><a href="#features">Özellikler</a><a href="#download">İndir</a><a href="#faq">Sık sorulanlar</a></div>
+<a class="btn" href="https://github.com/rg4rg3rg/nebula-music-site/releases/download/v1.4.0/NEBULA-MUSIC-Windows.exe">↓ Windows indir</a>
+</nav></header>
+<main id="top">
+<section class="hero">
+<div class="wrap">
+<div class="eyebrow">NEBULA MUSIC · DESKTOP PLAYER</div>
+<h1>YouTube müziğin,<em>sinematik bir ekranda.</em></h1>
+<p class="lead">Kitaplığını aç, parçanı seç ve sözleri görsel bir stüdyoda takip et. NEBULA MUSIC, YouTube dinleme deneyimini masaüstüne taşır.</p>
+<div class="actions"><a class="btn" href="https://github.com/rg4rg3rg/nebula-music-site/releases/download/v1.4.0/NEBULA-MUSIC-Windows.exe">↓ Windows için indir</a><a class="btn ghost" href="#features">Özellikleri keşfet</a></div>
+<p class="note">Windows · Taşınabilir EXE · v1.4.0</p>
+<div class="preview" aria-label="Uygulama görünümünün etkileşimli tanıtımı">
+<div class="window"><div class="titlebar"><i></i><i></i><i></i><span>NEBULA MUSIC</span></div>
+<div class="mock">
+<div class="mockside"><div class="mockbrand"><svg viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#30223f"/><path d="M8 24V8h4l9 11V8h4v16h-4L12 13v11z" fill="#d5c3ff"/></svg>NEBULA</div><div class="sel">⌂ &nbsp; Şimdi çalıyor</div><div>≡ &nbsp; YouTube kitaplığı</div><div>☷ &nbsp; Şarkı sözleri</div><div>✧ &nbsp; Görsel stüdyo</div></div>
+<div class="mockmain"><div class="mockstage"><svg id="demoArt" viewBox="0 0 800 300" preserveAspectRatio="none" aria-hidden="true"></svg><span class="tag">NEBULA / LIVE STUDIO</span><div class="caption" id="demoCaption">NEBULA MUSIC</div></div>
+<div class="mockplayer"><div class="cover"></div><div><b>YouTube oynatıcı</b><small>Görsel önizleme</small></div><strong>◀ &nbsp; ▶ &nbsp; ▶|</strong></div>
+</div></div></div></div>
+<div class="preview-tabs" aria-label="Önizleme biçimleri"><button class="active" data-demo="wave">Dalga</button><button data-demo="halo">Halka</button><button data-demo="orbit">Yörünge</button><button data-demo="spectrum">Spektrum</button><button data-demo="stars">Yıldızlar</button><button data-demo="lyrics">Söz görünümü</button></div>
+</div></section>
+<section class="content" id="features"><div class="wrap"><div class="eyebrow">Özellikler</div><h2>Dinleme alanın.</h2>
+<div class="cards">
+<article class="card"><span class="num">01 / YOUTUBE</span><h3>Kitaplığın hazır</h3><p>Google ile bağlan, beğenilerini ve çalma listelerini aç. YouTube’da sanatçı veya parça ara.</p></article>
+<article class="card"><span class="num">02 / LYRICS</span><h3>Sözleri takip et</h3><p>Video açıklamasında sözler varsa görüntüle. Zaman damgaları bulunduğunda sözler oynatmayla eşleşir. YouTube altyazısı için oynatıcının CC düğmesini kullan.</p></article>
+<article class="card"><span class="num">03 / STUDIO</span><h3>Görünümünü seç</h3><p>Dalga, halka, yörünge, spektrum ve yıldız görünümleri arasında geçiş yap. Sözler için dört yazı stili seç.</p></article>
+</div></div></section>
+<section class="content download" id="download"><div class="wrap"><div class="eyebrow">Windows sürümü</div><h2>NEBULA MUSIC’i indir.</h2><p>EXE dosyasını indirip çalıştır. Google hesabını uygulama içinden bağlayabilirsin.</p>
+<div class="actions"><a class="btn" href="https://github.com/rg4rg3rg/nebula-music-site/releases/download/v1.4.0/NEBULA-MUSIC-Windows.exe">↓ Windows EXE indir</a><a class="btn ghost" href="https://github.com/rg4rg3rg/nebula-music-site/releases/tag/v1.4.0">Sürüm ayrıntıları</a></div>
+<p class="note">64 bit Windows · Google doğrulaması henüz tamamlanmamış olabilir.</p></div></section>
+<section class="content" id="faq"><div class="wrap"><div class="eyebrow">Yardım</div><h2>Sık sorulanlar.</h2>
+<details><summary>Google hesabımı nasıl bağlarım?</summary><p>Uygulamada Google ile bağlan düğmesine bas. Google, YouTube listelerini salt okunur biçimde görüntülemek için izin ister. Doğrulama tamamlanana kadar Google uyarı gösterebilir veya erişimi sınırlayabilir.</p></details>
+<details><summary>Her videoda söz bulunur mu?</summary><p>Video açıklamasında açık bir söz bölümü varsa NEBULA bunu gösterir. Altyazı mevcutsa resmi YouTube oynatıcısında CC düğmesini kullanabilirsin.</p></details>
+<details><summary>Windows bir uyarı gösterirse?</summary><p>Bu sürüm kod imzalama sertifikasıyla imzalanmadı. İndirmeyi yalnızca bu sayfadaki GitHub sürüm bağlantısından yap ve Windows’un güvenlik uyarılarını değerlendir.</p></details>
+</div></section>
+</main>
+<footer><div class="wrap"><span>© 2026 NEBULA MUSIC</span><a href="privacy.html">Gizlilik politikası</a></div></footer>
+<script>
+const art=document.getElementById('demoArt'),caption=document.getElementById('demoCaption');
+const ns='http://www.w3.org/2000/svg';
+function shape(tag,attrs){const el=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))el.setAttribute(k,v);art.appendChild(el);}
+function draw(mode){
+  art.replaceChildren();caption.textContent=mode==='lyrics'?'Sözler ekranda.':'NEBULA MUSIC';
+  if(mode==='halo'||mode==='orbit'){
+    for(let n=0;n<18;n++)shape('ellipse',{cx:400,cy:160,rx:70+n*22,ry:18+n*7,transform:mode==='orbit'?'rotate(-12 400 160)':'',fill:'none',stroke:'#cbb2f4','stroke-opacity':.38-n*.016});
+  }else if(mode==='spectrum'){
+    for(let n=0;n<80;n++){const h=12+Math.abs(Math.sin(n*.25)*Math.cos(n*.07))*115;shape('rect',{x:n*10,y:155-h/2,width:4,height:h,rx:2,fill:'#cbb2f4',opacity:.35});}
+  }else if(mode==='stars'){
+    for(let n=0;n<100;n++)shape('circle',{cx:((Math.sin(n*127.1)*43758.5%1+1)%1)*800,cy:((Math.sin(n*311.7)*24634.6%1+1)%1)*300,r:1+n%3*.5,fill:'#e0ccff',opacity:.55});
+  }else{
+    for(let n=0;n<19;n++){let d='';for(let x=0;x<=800;x+=5){const u=x/800,edge=Math.pow(Math.abs(u-.5)*2,1.5),y=160+Math.sin(u*(mode==='lyrics'?14:38)+n*.09)*300*(.02+.21*edge)+(n-9)*1.9*(.3+edge);d+=(x?'L':'M')+x+' '+y;}shape('path',{d,fill:'none',stroke:'#d4bbfb','stroke-opacity':n%8===0?.65:.23,'stroke-width':n%8===0?1.8:.8});}
+  }
+}
+document.querySelectorAll('[data-demo]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-demo]').forEach(x=>x.classList.toggle('active',x===b));draw(b.dataset.demo);});
+draw('wave');
+</script>
+</body>
+</html>
