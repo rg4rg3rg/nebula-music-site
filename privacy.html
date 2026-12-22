@@ -5,14 +5,14 @@
 <body><main><a href="index.html">NEBULA MUSIC</a><h1>Privacy policy</h1>
 <p>Effective December 22, 2026. This policy describes the NEBULA MUSIC desktop application and its Google and YouTube integration.</p>
 <h2>Information accessed</h2>
-<p>When you choose Google sign-in, NEBULA MUSIC requests read-only YouTube access. It retrieves your playlists, liked videos, video titles, channel names and video descriptions to display your library and available lyrics. YouTube searches send your search query to Google. The app does not request permission to modify your YouTube account.</p>
+<p>The published 1.4 release requests read-only YouTube access for playlists, liked videos, titles, channel names and available descriptions. Its searches send queries to Google. The 1.5 development preview instead requests Google Data Portability access to a copy of the YouTube Music library and uploaded music. It extracts song IDs, titles, artists and album titles from the export and discards other exported files. Google approval and regional availability are required for public use.</p>
 <h2>Use and sharing</h2>
-<p>Google receives the authorization and YouTube API requests needed to provide these features. Video playback uses the official YouTube embedded player. Google may process information under its policies when the player and video thumbnails load. NEBULA MUSIC does not sell Google user data or use it for advertising. Google API data is not sent to an application-operated server.</p>
+<p>Google receives authorization and API requests and serves the official embedded YouTube player and thumbnails. Opening YouTube Music search sends the query to Google. NEBULA MUSIC does not sell Google user data or use it for advertising. Google API data is not sent to an application-operated server.</p>
 <h2>Storage and retention</h2>
-<p>The refresh token is stored locally using the operating system's secure storage. Access tokens are held in memory. Library and description data are loaded for the current session. Your selected text appearance is stored locally.</p>
+<p>The published 1.4 release stores its refresh token using operating system secure storage. The 1.5 preview keeps tokens in memory and stores the imported song metadata locally using operating system secure storage. User-entered lyrics and appearance preferences are stored locally. They remain until removed or the application data is deleted.</p>
 <h2>Control and deletion</h2>
-<p>Use “Bağlantıyı kaldır” in the YouTube library to remove the locally stored refresh token and request revocation from Google. You can also revoke access at <a href="https://myaccount.google.com/permissions">Google Account permissions</a>.</p>
+<p>Use the library disconnect or remove option to delete locally stored connection data. You can remove locally saved lyrics in the lyrics editor. Revoke Google access at <a href="https://myaccount.google.com/permissions">Google Account permissions</a>.</p>
 <h2>Google policies</h2>
-<p>See <a href="https://policies.google.com/privacy">Google Privacy Policy</a>, <a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a> and the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>. NEBULA MUSIC follows the latter's Limited Use requirements.</p>
+<p>See <a href="https://policies.google.com/privacy">Google Privacy Policy</a>, <a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a> the <a href="https://developers.google.com/data-portability/policy">Data Portability policy</a> and the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>. NEBULA MUSIC follows the latter's Limited Use requirements.</p>
 <h2>Contact</h2><p>For questions, use the support email shown on the Google consent screen.</p>
 </main></body></html>
